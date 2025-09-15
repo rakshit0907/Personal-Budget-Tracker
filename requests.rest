@@ -1,0 +1,14 @@
+### 1. Test default route
+GET http://localhost:3000/
+
+### 2. Add income
+POST http://localhost:3000/add-income
+Content-Type: application/json
+
+{
+  "amount": 5000,
+  "source": "Salary"
+}
+
+### 3. Get all incomes
+GET http://localhost:3000/incomes
