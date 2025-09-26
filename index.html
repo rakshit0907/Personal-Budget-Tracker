@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Budget Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      margin-top: 40px;
+      max-width: 900px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #343a40;
+    }
+    .form-control, .form-select {
+      margin-bottom: 15px;
+    }
+    .btn-add { background: #28a745; color: #fff; }
+    .btn-add:hover { background: #218838; }
+    .btn-delete { background: #dc3545; color: #fff; }
+    .btn-delete:hover { background: #c82333; }
+    table { margin-top: 20px; }
+    canvas { margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Personal Budget Tracker</h2>
+  <div class="row">
+    <div class="col-md-4">
+      <input type="number" id="amount" class="form-control" placeholder="Amount">
+    </div>
+    <div class="col-md-4">
+      <select id="type" class="form-select">
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <select id="category" class="form-select">
+        <option value="General">General</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Others">Others</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <input type="date" id="date" class="form-control">
+    </div>
+    <div class="col-md-6">
+      <input type="text" id="note" class="form-control" placeholder="Note">
+    </div>
+    <div class="col-12">
+      <button id="addBtn" class="btn btn-add w-100">Add Transaction</button>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Note</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="transactionTable"></tbody>
+  </table>
+
+  <button id="exportBtn" class="btn btn-primary w-100">Export to CSV</button>
+
+  <canvas id="budgetChart"></canvas>
+  <canvas id="categoryChart"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
