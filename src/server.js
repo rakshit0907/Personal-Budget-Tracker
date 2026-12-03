@@ -1,59 +1,25 @@
+require("dotenv").config();
 const express = require("express");
 const path = require("path");
+
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "..", "public")));
 
-let incomes = [];
-let expenses = [];
+app.use("/api/transactions", require("./routes/transactions"));
 
-// ---------- INCOME ----------
-app.post("/add-income", (req, res) => {
-  const { amount, source, date, note } = req.body;
-  incomes.push({ amount, source, date, note });
-  res.json({ message: "Income added successfully!", incomes });
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: "Route not found" });
 });
 
-app.get("/incomes", (req, res) => {
-  res.json(incomes);
-});
-
-app.put("/edit-income/:index", (req, res) => {
-  const idx = parseInt(req.params.index, 10);
-  const { amount, source, date, note } = req.body;
-  if (idx >= 0 && idx < incomes.length) {
-    incomes[idx] = { amount, source, date, note };
-    res.json({ message: "Income updated!", incomes });
-  } else {
-    res.status(404).json({ message: "Income not found" });
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Request body is not valid JSON" });
   }
+  console.error(err);
+  res.status(500).json({ error: "Something went wrong on the server" });
 });
 
-// ---------- EXPENSE ----------
-app.post("/add-expense", (req, res) => {
-  const { amount, category, date, note } = req.body;
-  expenses.push({ amount, category, date, note });
-  res.json({ message: "Expense added successfully!", expenses });
-});
-
-app.get("/expenses", (req, res) => {
-  res.json(expenses);
-});
-
-app.put("/edit-expense/:index", (req, res) => {
-  const idx = parseInt(req.params.index, 10);
-  const { amount, category, date, note } = req.body;
-  if (idx >= 0 && idx < expenses.length) {
-    expenses[idx] = { amount, category, date, note };
-    res.json({ message: "Expense updated!", expenses });
-  } else {
-    res.status(404).json({ message: "Expense not found" });
-  }
-});
-// ✅ Allow browser to access node_modules (for Chart.js)
-app.use('/node_modules', express.static('node_modules'));
-
-// ---------- START SERVER ----------
 app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));

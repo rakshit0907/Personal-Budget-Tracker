@@ -1,14 +1,29 @@
-### 1. Test default route
-GET http://localhost:3000/
+### list all
+GET http://localhost:3000/api/transactions
 
-### 2. Add income
-POST http://localhost:3000/add-income
+### add one
+POST http://localhost:3000/api/transactions
 Content-Type: application/json
 
 {
+  "type": "Income",
   "amount": 5000,
-  "source": "Salary"
+  "category": "Salary",
+  "date": "2026-12-01",
+  "note": "December salary"
 }
 
-### 3. Get all incomes
-GET http://localhost:3000/incomes
+### edit (change the id)
+PUT http://localhost:3000/api/transactions/1
+Content-Type: application/json
+
+{
+  "type": "Income",
+  "amount": 5200,
+  "category": "Salary",
+  "date": "2026-12-01",
+  "note": "December salary + bonus"
+}
+
+### delete (change the id)
+DELETE http://localhost:3000/api/transactions/1
