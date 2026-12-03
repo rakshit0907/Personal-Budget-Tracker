@@ -19,7 +19,8 @@ const errorBox = document.getElementById("formError");
 const tableBody = document.getElementById("transactionTable");
 
 Chart.defaults.font.family = '"IBM Plex Sans", system-ui, sans-serif';
-Chart.defaults.color = "#1C1D20";
+Chart.defaults.color = "#F2F4F1";
+Chart.defaults.borderColor = "rgba(242, 244, 241, 0.12)";
 
 // ---------- helpers ----------
 async function api(path, options = {}) {
@@ -227,13 +228,13 @@ function renderCharts() {
     data: {
       labels: dates,
       datasets: [
-        { label: "Income", data: incomeData, backgroundColor: "#1C1D20" },
-        { label: "Expense", data: expenseData, backgroundColor: "#FFC928" },
+        { label: "Income", data: incomeData, backgroundColor: "#FFC928" },
+        { label: "Expense", data: expenseData, backgroundColor: "#F2F4F1" },
         {
           label: "Balance",
           data: balanceData,
           type: "line",
-          borderColor: "#6C706B",
+          borderColor: "#8E918C",
           borderDash: [6, 4],
           borderWidth: 2,
           pointRadius: 3,
@@ -257,7 +258,7 @@ function renderCharts() {
     });
 
   const names = Object.keys(byCategory);
-  const shades = ["#1C1D20", "#FFC928", "#5A5C61", "#E5AF0F", "#8E9096", "#FFE08A", "#3A3C41", "#C9CCC6"];
+  const shades = ["#FFC928", "#F2F4F1", "#8E918C", "#E5AF0F", "#C9CCC6", "#5A5C61", "#FFE08A", "#3A3C41"];
 
   if (categoryChart) categoryChart.destroy();
   categoryChart = new Chart(document.getElementById("categoryChart"), {
@@ -268,7 +269,7 @@ function renderCharts() {
         {
           data: names.map((n) => byCategory[n]),
           backgroundColor: names.map((n, i) => shades[i % shades.length]),
-          borderColor: "#FFFFFF",
+          borderColor: "#1C1D20",
           borderWidth: 2,
         },
       ],
