@@ -214,4 +214,44 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
 }
 .amount.income { color: var(--sun); }
 
-canvas { margin-top: 8px; }
+/* filters */
+.filters { margin-top: 8px; }
+
+.input-group-text {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* pager */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pager .btn { padding: 2px 14px; font-size: 0.85rem; }
+.pager .btn:disabled { opacity: 0.35; }
+.pager .page-info { margin: 0 12px; font-family: var(--font-num); }
+
+/* charts */
+.charts {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px;
+}
+.charts > div { min-width: 0; }
+.charts h3.section { margin-top: 56px; }
+.chart-box {
+  position: relative;
+  height: 300px;
+}
+
+@media (max-width: 800px) {
+  .charts { grid-template-columns: 1fr; gap: 0; }
+}

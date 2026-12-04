@@ -44,7 +44,9 @@
       </select>
     </div>
     <div class="col-md-4">
-      <select id="category" class="form-select"></select>
+      <input type="text" id="category" class="form-control" placeholder="Category (pick or type)"
+             list="categoryList" maxlength="50" autocomplete="off">
+      <datalist id="categoryList"></datalist>
     </div>
     <div class="col-md-5">
       <input type="date" id="date" class="form-control">
@@ -61,6 +63,47 @@
     </div>
   </form>
 
+  <h3 class="section">Transactions</h3>
+
+  <div class="row g-2 filters">
+    <div class="col-md-6">
+      <input type="search" id="search" class="form-control" placeholder="Search notes and categories">
+    </div>
+    <div class="col-6 col-md-3">
+      <select id="filterType" class="form-select">
+        <option value="">All types</option>
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <select id="filterCategory" class="form-select"></select>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="input-group">
+        <span class="input-group-text">From</span>
+        <input type="date" id="fromDate" class="form-control">
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="input-group">
+        <span class="input-group-text">To</span>
+        <input type="date" id="toDate" class="form-control">
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <select id="sortBy" class="form-select">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="high">Highest amount</option>
+        <option value="low">Lowest amount</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <button type="button" id="clearFilters" class="btn btn-row w-100">Clear filters</button>
+    </div>
+  </div>
+
   <div class="table-responsive">
     <table class="table">
       <thead>
@@ -76,13 +119,27 @@
     </table>
   </div>
 
+  <div class="pager">
+    <span id="resultInfo"></span>
+    <div>
+      <button type="button" id="prevPage" class="btn btn-row">Previous</button>
+      <span class="page-info" id="pageInfo"></span>
+      <button type="button" id="nextPage" class="btn btn-row">Next</button>
+    </div>
+  </div>
+
   <button id="exportBtn" class="btn btn-export w-100">Export to CSV</button>
 
-  <h3 class="section">Income and expenses by date</h3>
-  <canvas id="budgetChart"></canvas>
-
-  <h3 class="section">Where the money went</h3>
-  <canvas id="categoryChart"></canvas>
+  <div class="charts">
+    <div>
+      <h3 class="section">Income and expenses by date</h3>
+      <div class="chart-box"><canvas id="budgetChart"></canvas></div>
+    </div>
+    <div>
+      <h3 class="section">Where the money went</h3>
+      <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+    </div>
+  </div>
 </div>
 
 <script src="js/app.js"></script>
