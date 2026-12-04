@@ -255,3 +255,18 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
 @media (max-width: 800px) {
   .charts { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* pond ripples sit behind everything and never catch clicks */
+#ripples {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
