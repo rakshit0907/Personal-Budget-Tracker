@@ -9,6 +9,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use("/api/transactions", require("./routes/transactions"));
+app.use("/api/budgets", require("./routes/budgets"));
 
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "Route not found" });

@@ -19,4 +19,12 @@ db.exec(`
     )  
  `);
 
+ db.exec(`
+  CREATE TABLE IF NOT EXISTS budgets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    monthly_limit REAL NOT NULL CHECK (monthly_limit > 0)
+  )
+`);
+
  module.exports = db;

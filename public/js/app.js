@@ -120,6 +120,7 @@ function resetForm() {
 async function load() {
   try {
     transactions = await api("");
+    Budgets.update(transactions);
     updateCategorySuggestions();
     updateCategoryFilter();
     render();
