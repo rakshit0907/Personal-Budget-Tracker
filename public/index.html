@@ -158,6 +158,48 @@
 
 <div id="budgetList"></div>
 
+<h3 class="section">Recurring transactions</h3>
+
+<form id="recurringForm" class="row g-2" novalidate>
+  <div class="col-md-4">
+    <input type="number" id="recAmount" class="form-control" placeholder="Amount" min="0" step="0.01">
+  </div>
+  <div class="col-md-4">
+    <select id="recType" class="form-select">
+      <option value="Expense">Expense</option>
+      <option value="Income">Income</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <select id="recFrequency" class="form-select">
+      <option value="Monthly">Monthly</option>
+      <option value="Weekly">Weekly</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <input type="text" id="recCategory" class="form-control" placeholder="Category"
+           list="recCategoryList" maxlength="50" autocomplete="off">
+    <datalist id="recCategoryList"></datalist>
+  </div>
+  <div class="col-md-4">
+    <div class="input-group">
+      <span class="input-group-text">Starts</span>
+      <input type="date" id="recStart" class="form-control">
+    </div>
+  </div>
+  <div class="col-md-4">
+    <input type="text" id="recNote" class="form-control" placeholder="Note (optional)" maxlength="200">
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-add w-100">Add recurring</button>
+  </div>
+  <div class="col-12">
+    <div id="recError" class="form-error"></div>
+  </div>
+</form>
+
+<div id="recurringList"></div>
+
   <div class="charts">
     <div>
       <h3 class="section">Income and expenses by date</h3>
@@ -172,6 +214,7 @@
 
 <script src="js/ripple.js"></script>
 <script src="js/budgets.js"></script>
+<script src="js/recurring.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

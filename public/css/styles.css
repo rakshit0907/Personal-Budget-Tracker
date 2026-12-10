@@ -341,3 +341,17 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
 .budget-actions .btn { margin-left: 6px; padding: 2px 12px; font-size: 0.85rem; }
 
 .empty-note { margin: 24px 0; color: var(--muted); }  
+
+/* recurring rules */
+.rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rule-name { font-weight: 500; }
+.rule-meta { font-size: 0.85rem; color: var(--muted); }
+.rule-side { display: flex; align-items: center; gap: 14px; }
+.rule-side .btn { padding: 2px 12px; font-size: 0.85rem; }

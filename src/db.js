@@ -27,4 +27,17 @@ db.exec(`
   )
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS recurring (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL CHECK (type IN ('Income', 'Expense')),
+    amount REAL NOT NULL CHECK (amount > 0),
+    category TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    frequency TEXT NOT NULL CHECK (frequency IN ('Monthly', 'Weekly')),
+    start_date TEXT NOT NULL,
+    created_count INTEGER NOT NULL DEFAULT 0
+  )
+`);
+
  module.exports = db;

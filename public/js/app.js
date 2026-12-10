@@ -121,6 +121,7 @@ async function load() {
   try {
     transactions = await api("");
     Budgets.update(transactions);
+    Recurring.update(transactions);
     updateCategorySuggestions();
     updateCategoryFilter();
     render();
@@ -451,4 +452,5 @@ document.getElementById("exportBtn").addEventListener("click", () => {
 // ---------- start ----------
 makeCharts();
 resetForm();
-load();
+document.addEventListener("transactions-changed", load);
+Recurring.run().finally(load);

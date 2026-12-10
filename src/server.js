@@ -10,7 +10,7 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use("/api/transactions", require("./routes/transactions"));
 app.use("/api/budgets", require("./routes/budgets"));
-
+app.use("/api/recurring", require("./routes/recurring"));
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
@@ -22,5 +22,12 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: "Something went wrong on the server" });
 });
+
+try {
+  const made = require("./recurring").generateDue();
+  if (made) console.log(`Created ${made} recurring transaction(s)`);
+} catch (err) {
+  console.error("Could not create recurring transactions:", err);
+}
 
 app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
