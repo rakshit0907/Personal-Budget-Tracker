@@ -2,7 +2,7 @@
   // respect "reduce motion" in the user's system settings
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const AMBIENT_DROPS = true; // set to false for clicks and mouse only
+  const AMBIENT_DROPS = false; // set to false for clicks and mouse only
   const MAX_RIPPLES = 40;
 
   const canvas = document.createElement("canvas");
@@ -63,25 +63,13 @@
   document.addEventListener("pointerdown", (e) => {
     addRipple(e.clientX, e.clientY, {
       color: "255, 201, 40",
-      radius: 220,
-      life: 1800,
-      alpha: 0.55,
+      radius: 130,
+      life: 1200,
+      alpha: 0.3,
     });
   });
 
-  // mouse movement: faint cloud-white ripples, limited to a few per second
-  document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    const now = performance.now();
-    if (now - lastMove < 140) return;
-    lastMove = now;
-    addRipple(e.clientX, e.clientY, {
-      color: "242, 244, 241",
-      radius: 90,
-      life: 1400,
-      alpha: 0.18,
-    });
-  });
+
 
   // an occasional drop on its own
   function drop() {
