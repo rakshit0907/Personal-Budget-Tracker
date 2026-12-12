@@ -340,13 +340,13 @@ function makeCharts() {
     data: {
       labels: [],
       datasets: [
-        { label: "Income", data: [], backgroundColor: "#FFC928" },
+        { label: "Income", data: [], backgroundColor: "#F28C28" },
         { label: "Expense", data: [], backgroundColor: "#F2F4F1" },
         {
           label: "Balance",
           data: [],
           type: "line",
-          borderColor: "#8E918C",
+          borderColor: "rgba(242,244, 241, 0.6)",
           borderDash: [6, 4],
           borderWidth: 2,
           pointRadius: 3,
@@ -366,7 +366,7 @@ function makeCharts() {
     type: "pie",
     data: {
       labels: [],
-      datasets: [{ data: [], backgroundColor: [], borderColor: "#1C1D20", borderWidth: 2 }],
+      datasets: [{ data: [], backgroundColor: [], borderColor: "#0F5C45", borderWidth: 2 }],
     },
     options: {
       responsive: true,
@@ -405,7 +405,7 @@ function renderCharts(list) {
     });
 
   const names = Object.keys(byCategory);
-  const shades = ["#FFC928", "#F2F4F1", "#8E918C", "#E5AF0F", "#C9CCC6", "#5A5C61", "#FFE08A", "#3A3C41"];
+  const shades = ["#F28C28", "#F2F4F1", "#7FB8A4", "#F7B56B", "#B9D6CB", "#3E8C73", "#FAD7A8", "#0A3D2E"];
 
   categoryChart.data.labels = names;
   categoryChart.data.datasets[0].data = names.map((n) => byCategory[n]);

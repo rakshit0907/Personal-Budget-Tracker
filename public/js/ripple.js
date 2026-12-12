@@ -62,7 +62,7 @@
   // click or tap: a yellow ripple
   document.addEventListener("pointerdown", (e) => {
     addRipple(e.clientX, e.clientY, {
-      color: "255, 201, 40",
+      color: "242, 140, 40",
       radius: 130,
       life: 1200,
       alpha: 0.3,

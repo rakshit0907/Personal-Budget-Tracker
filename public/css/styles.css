@@ -1,23 +1,57 @@
 :root {
-  --graphite: #1C1D20;
-  --graphite-raised: #25272B;
+  --emerald: #0F5C45;
+  --emerald-deep: #0A3D2E;
   --cloud: #F2F4F1;
-  --sun: #FFC928;
+  --tangerine: #F28C28;
+  --tangerine-hover: #F7A04D;
+  --tangerine-soft: #FBB470; /* lighter tint, used for small text so it stays readable */
 
-  --line: rgba(242, 244, 241, 0.14);
-  --muted: rgba(242, 244, 241, 0.62);
+  --line: rgba(242, 244, 241, 0.18);
+  --muted: rgba(242, 244, 241, 0.72);
+  --glass: rgba(242, 244, 241, 0.08);
+  --glass-strong: rgba(242, 244, 241, 0.14);
+  --glass-line: rgba(242, 244, 241, 0.24);
 
   --font-body: "IBM Plex Sans", system-ui, sans-serif;
   --font-num: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 body {
-  background: var(--graphite);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--emerald);
   color: var(--cloud);
   font-family: var(--font-body);
 }
 
+/* layers: scene (0) < ripples (1) < content (2) */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(720px, 100vh);
+  z-index: 0;
+  pointer-events: none;
+  background: url("../img/finance-bg.svg") right center / cover no-repeat;
+  opacity: 0.6; /* raise for a stronger picture, lower for a fainter one */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+}
+
+#ripples {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .container {
+  position: relative;
+  z-index: 2;
   max-width: 960px;
   margin: 0 auto;
   padding: 56px 24px 80px;
@@ -40,7 +74,7 @@ body {
   content: "";
   width: 56px;
   height: 1px;
-  background: var(--sun);
+  background: var(--tangerine);
 }
 
 .hero h1 {
@@ -50,7 +84,7 @@ body {
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
-.accent { color: var(--sun); font-weight: 500; }
+.accent { color: var(--tangerine); font-weight: 500; }
 
 h3.section {
   margin: 72px 0 16px;
@@ -61,22 +95,22 @@ h3.section {
   color: var(--muted);
 }
 
-/* summary */
+/* summary: three glass cards */
 .summary {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  margin-bottom: 56px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 14px;
+  margin-bottom: 40px;
 }
 .summary > div {
-  padding: 24px 0 24px 24px;
-  border-left: 1px solid var(--line);
+  padding: 20px 22px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
-.summary > div:first-child {
-  padding-left: 0;
-  border-left: none;
-}
+.summary .summary-main { background: var(--glass-strong); }
 .summary .label {
   display: block;
   margin-bottom: 6px;
@@ -90,95 +124,95 @@ h3.section {
   height: 7px;
   margin-right: 10px;
   border-radius: 50%;
-  background: var(--sun);
+  background: var(--tangerine);
 }
 .summary .value {
   font-family: var(--font-num);
   font-size: 1.3rem;
   font-weight: 400;
 }
-.summary .summary-main .value {
-  font-size: 2.6rem;
-}
+.summary .summary-main .value { font-size: 2.6rem; }
 
 @media (max-width: 640px) {
   .summary { grid-template-columns: 1fr; }
-  .summary > div {
-    padding: 18px 0;
-    border-left: none;
-    border-top: 1px solid var(--line);
-  }
-  .summary > div:first-child { border-top: none; }
 }
 
 /* form */
 .form-control, .form-select {
   padding: 0.7rem 0.9rem;
-  background-color: transparent;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  background-color: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 10px;
   color: var(--cloud);
 }
 .form-control::placeholder { color: var(--muted); }
 .form-control:focus, .form-select:focus {
-  background-color: transparent;
-  border-color: var(--sun);
-  box-shadow: 0 0 0 0.2rem rgba(255, 201, 40, 0.2);
+  background-color: var(--glass-strong);
+  border-color: var(--tangerine);
+  box-shadow: 0 0 0 0.2rem rgba(242, 140, 40, 0.25);
   color: var(--cloud);
 }
 .form-select option {
-  background: var(--graphite);
+  background: var(--emerald-deep);
   color: var(--cloud);
+}
+
+.input-group-text {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .form-error {
   display: none;
   padding: 10px 14px;
-  border: 1px solid var(--sun);
-  border-radius: 8px;
+  background: rgba(242, 140, 40, 0.15);
+  border: 1px solid var(--tangerine);
+  border-radius: 10px;
   font-size: 0.9rem;
-  color: var(--sun);
+  color: var(--cloud);
 }
 .form-error:not(:empty) { display: block; }
 
-/* buttons */
+/* buttons: filled tangerine for the main action, outline for the rest */
 .btn-add {
   padding: 0.7rem 1.4rem;
-  background: transparent;
-  color: var(--cloud);
-  border: 1px solid var(--sun);
+  background: var(--tangerine);
+  color: var(--emerald-deep);
+  border: 1px solid var(--tangerine);
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .btn-add::after { content: " \2192"; }
 .btn-add:hover, .btn-add:focus-visible {
-  background: var(--sun);
-  border-color: var(--sun);
-  color: var(--graphite);
+  background: var(--tangerine-hover);
+  border-color: var(--tangerine-hover);
+  color: var(--emerald-deep);
 }
 
 .btn-row {
   background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--line);
+  color: var(--cloud);
+  border: 1px solid var(--glass-line);
   border-radius: 999px;
 }
-.btn-row:hover {
+.btn-row:hover, .btn-row:focus-visible {
   background: transparent;
   border-color: var(--cloud);
   color: var(--cloud);
 }
 .btn-row.edit:hover {
-  background: var(--sun);
-  border-color: var(--sun);
-  color: var(--graphite);
+  background: var(--tangerine);
+  border-color: var(--tangerine);
+  color: var(--emerald-deep);
 }
 
 .btn-export {
   padding: 0.7rem;
   background: transparent;
   color: var(--cloud);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
   border-radius: 999px;
 }
 .btn-export:hover {
@@ -212,17 +246,10 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
   text-align: end;
   white-space: nowrap;
 }
-.amount.income { color: var(--sun); }
+.amount.income { color: var(--tangerine-soft); }
 
 /* filters */
 .filters { margin-top: 8px; }
-
-.input-group-text {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
-}
 
 /* pager */
 .pager {
@@ -256,34 +283,20 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
   .charts { grid-template-columns: 1fr; gap: 0; }
 }
 
-/* pond ripples sit behind everything and never catch clicks */
-#ripples {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.container {
-  position: relative;
-  z-index: 1;
-}
-
 /* budget warnings sit just under the summary */
 .notices:not(:empty) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: -32px 0 40px; /* pulls up into the gap below the summary */
+  margin: -16px 0 40px;
 }
 .notice {
   padding: 10px 14px;
-  border: 1px solid var(--sun);
-  border-radius: 8px;
+  background: rgba(242, 140, 40, 0.15);
+  border: 1px solid var(--tangerine);
+  border-radius: 10px;
   font-size: 0.9rem;
-  color: var(--sun);
+  color: var(--cloud);
 }
 
 /* budgets */
@@ -324,9 +337,9 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
   border-radius: 999px;
   transition: width 0.4s ease;
 }
-.budget.warn .bar-fill { background: var(--sun); }
+.budget.warn .bar-fill { background: var(--tangerine); }
 .budget.over .bar-fill {
-  background: repeating-linear-gradient(135deg, var(--sun) 0 6px, var(--graphite) 6px 9px);
+  background: repeating-linear-gradient(135deg, var(--tangerine) 0 6px, var(--emerald-deep) 6px 9px);
 }
 
 .budget-foot {
@@ -337,10 +350,10 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
   color: var(--muted);
 }
 .budget.warn .budget-status,
-.budget.over .budget-status { color: var(--sun); }
+.budget.over .budget-status { color: var(--tangerine-soft); }
 .budget-actions .btn { margin-left: 6px; padding: 2px 12px; font-size: 0.85rem; }
 
-.empty-note { margin: 24px 0; color: var(--muted); }  
+.empty-note { margin: 24px 0; color: var(--muted); }
 
 /* recurring rules */
 .rule {
