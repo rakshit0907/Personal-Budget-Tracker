@@ -1,16 +1,21 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const { sameOrigin } = require("./auth");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.disable("x-powered-by");
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
+app.use("/api", sameOrigin);
+app.use("/api/auth", require("./routes/auth"));
 app.use("/api/transactions", require("./routes/transactions"));
 app.use("/api/budgets", require("./routes/budgets"));
 app.use("/api/recurring", require("./routes/recurring"));
+
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
