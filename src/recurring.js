@@ -35,12 +35,17 @@ function nthDate(rule, n) {
     : monthlyDate(rule.start_date, n);
 }
 
-// creates every transaction that is due up to today; returns how many
-function generateDue() {
+// creates every transaction that is due up to today; returns how many.
+// with a userId it only handles that user's rules, without one it handles everyone's
+function generateDue(userId) {
   const today = todayLocal();
-  const rules = db.prepare("SELECT * FROM recurring").all();
+  const rules =
+    userId === undefined
+      ? db.prepare("SELECT * FROM recurring").all()
+      : db.prepare("SELECT * FROM recurring WHERE user_id = ?").all(userId);
+
   const insertTx = db.prepare(
-    "INSERT INTO transactions (type, amount, category, date, note) VALUES (?, ?, ?, ?, ?)"
+    "INSERT INTO transactions (user_id, type, amount, category, date, note) VALUES (?, ?, ?, ?, ?, ?)"
   );
   const saveCount = db.prepare("UPDATE recurring SET created_count = ? WHERE id = ?");
   let made = 0;
@@ -51,7 +56,7 @@ function generateDue() {
       let count = r.created_count;
       let due = nthDate(r, count);
       while (due <= today) {
-        insertTx.run(r.type, r.amount, r.category, due, r.note);
+        insertTx.run(r.user_id, r.type, r.amount, r.category, due, r.note);
         count++;
         made++;
         due = nthDate(r, count);

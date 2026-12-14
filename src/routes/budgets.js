@@ -5,8 +5,10 @@ const router = express.Router();
 
 router.get("/", (req, res) => {
   const rows = db
-    .prepare("SELECT * FROM budgets ORDER BY category COLLATE NOCASE")
-    .all();
+    .prepare(
+      "SELECT id, category, monthly_limit FROM budgets WHERE user_id = ? ORDER BY category COLLATE NOCASE"
+    )
+    .all(req.user.id);
   res.json(rows);
 });
 
@@ -26,13 +28,17 @@ router.post("/", (req, res) => {
   if (errors.length) return res.status(400).json({ errors });
 
   db.prepare(
-    `INSERT INTO budgets (category, monthly_limit) VALUES (?, ?)
-     ON CONFLICT(category) DO UPDATE SET monthly_limit = excluded.monthly_limit`
-  ).run(category, limit);
+    `INSERT INTO budgets (user_id, category, monthly_limit) VALUES (?, ?, ?)
+     ON CONFLICT(user_id, category) DO UPDATE SET monthly_limit = excluded.monthly_limit`
+  ).run(req.user.id, category, limit);
 
   res
     .status(201)
-    .json(db.prepare("SELECT * FROM budgets WHERE category = ?").get(category));
+    .json(
+      db
+        .prepare("SELECT id, category, monthly_limit FROM budgets WHERE user_id = ? AND category = ?")
+        .get(req.user.id, category)
+    );
 });
 
 router.delete("/:id", (req, res) => {
@@ -41,7 +47,7 @@ router.delete("/:id", (req, res) => {
     return res.status(400).json({ error: "id must be a positive whole number" });
   }
 
-  const result = db.prepare("DELETE FROM budgets WHERE id = ?").run(id);
+  const result = db.prepare("DELETE FROM budgets WHERE id = ? AND user_id = ?").run(id, req.user.id);
   if (result.changes === 0) {
     return res.status(404).json({ error: "Budget not found" });
   }

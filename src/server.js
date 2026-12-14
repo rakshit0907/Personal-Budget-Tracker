@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
-const { sameOrigin } = require("./auth");
+const { sameOrigin, requireAuth } = require("./auth");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,9 +12,11 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use("/api", sameOrigin);
 app.use("/api/auth", require("./routes/auth"));
-app.use("/api/transactions", require("./routes/transactions"));
-app.use("/api/budgets", require("./routes/budgets"));
-app.use("/api/recurring", require("./routes/recurring"));
+
+// everything below needs a logged-in user
+app.use("/api/transactions", requireAuth, require("./routes/transactions"));
+app.use("/api/budgets", requireAuth, require("./routes/budgets"));
+app.use("/api/recurring", requireAuth, require("./routes/recurring-routes"));
 
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "Route not found" });

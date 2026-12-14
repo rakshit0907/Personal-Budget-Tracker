@@ -4,6 +4,8 @@ const { generateDue, nthDate, isRealDate } = require("../recurring");
 
 const router = express.Router();
 
+const COLS = "id, type, amount, category, note, frequency, start_date, created_count";
+
 function earliestStart() {
   const d = new Date();
   d.setFullYear(d.getFullYear() - 1);
@@ -13,7 +15,9 @@ function earliestStart() {
 const withNext = (r) => ({ ...r, next_due: nthDate(r, r.created_count) });
 
 router.get("/", (req, res) => {
-  const rows = db.prepare("SELECT * FROM recurring ORDER BY category COLLATE NOCASE, id").all();
+  const rows = db
+    .prepare(`SELECT ${COLS} FROM recurring WHERE user_id = ? ORDER BY category COLLATE NOCASE, id`)
+    .all(req.user.id);
   res.json(rows.map(withNext));
 });
 
@@ -43,20 +47,20 @@ router.post("/", (req, res) => {
 
   const result = db
     .prepare(
-      "INSERT INTO recurring (type, amount, category, note, frequency, start_date) VALUES (?, ?, ?, ?, ?, ?)"
+      "INSERT INTO recurring (user_id, type, amount, category, note, frequency, start_date) VALUES (?, ?, ?, ?, ?, ?, ?)"
     )
-    .run(type, amount, category, note, frequency, start);
+    .run(req.user.id, type, amount, category, note, frequency, start);
 
-  generateDue(); // a start date in the past creates its transactions right away
+  generateDue(req.user.id); // a start date in the past creates its transactions right away
 
   const rule = db
-    .prepare("SELECT * FROM recurring WHERE id = ?")
-    .get(Number(result.lastInsertRowid));
+    .prepare(`SELECT ${COLS} FROM recurring WHERE id = ? AND user_id = ?`)
+    .get(Number(result.lastInsertRowid), req.user.id);
   res.status(201).json(withNext(rule));
 });
 
 router.post("/run", (req, res) => {
-  res.json({ generated: generateDue() });
+  res.json({ generated: generateDue(req.user.id) });
 });
 
 router.delete("/:id", (req, res) => {
@@ -64,7 +68,7 @@ router.delete("/:id", (req, res) => {
   if (!Number.isInteger(id) || id < 1) {
     return res.status(400).json({ error: "id must be a positive whole number" });
   }
-  const result = db.prepare("DELETE FROM recurring WHERE id = ?").run(id);
+  const result = db.prepare("DELETE FROM recurring WHERE id = ? AND user_id = ?").run(id, req.user.id);
   if (result.changes === 0) return res.status(404).json({ error: "Rule not found" });
   res.status(204).end();
 });
