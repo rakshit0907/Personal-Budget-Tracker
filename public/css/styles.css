@@ -567,3 +567,71 @@ html.auth-pending body { visibility: hidden; }
 /* behind the login card: two emerald tones split on a diagonal, like the reference */
 .auth-page { background: linear-gradient(115deg, var(--emerald-deep) 0 47%, var(--emerald) 47% 100%); }
 .auth-page .scene { display: none; }
+/* insights */
+.insights-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.insights-bar .pick { display: flex; align-items: center; gap: 12px; }
+.insights-bar .form-select { width: auto; min-width: 140px; }
+
+.insight-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+.insight-cards > div {
+  padding: 18px 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.insight-cards .label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.insight-cards .value { font-family: var(--font-num); font-size: 1.35rem; }
+.delta {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.delta.up { color: var(--tangerine-soft); }
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px;
+}
+.insight-grid > div { min-width: 0; }
+h4.sub { margin: 0 0 14px; font-size: 0.95rem; font-weight: 500; }
+
+.top-item { padding: 12px 0; }
+.top-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.top-name { font-weight: 500; overflow-wrap: anywhere; }
+.top-amt { flex: none; font-family: var(--font-num); font-size: 0.9rem; }
+.top-amt small { margin-left: 10px; font-size: 0.8rem; color: var(--muted); }
+.top-item .bar { margin: 8px 0 0; }
+.top-item.first .bar-fill { background: var(--tangerine); }
+
+@media (max-width: 800px) {
+  .insights-bar .pick label { min-width: 52px; }
+  .insight-cards { grid-template-columns: 1fr 1fr; }
+  .insight-grid { grid-template-columns: 1fr; gap: 32px; }
+}

@@ -139,6 +139,50 @@
 
   <button id="exportBtn" class="btn btn-export w-100">Export to CSV</button>
   
+  <h3 class="section">Insights</h3>
+
+<div class="insights-bar">
+  <div class="pick">
+    <label for="insYear">Year</label>
+    <select id="insYear" class="form-select"></select>
+  </div>
+  <div class="pick">
+    <label for="insMonth">Month</label>
+    <select id="insMonth" class="form-select"></select>
+  </div>
+</div>
+
+<div class="insight-cards">
+  <div>
+    <span class="label">Income</span>
+    <span class="value" id="insIncome">0.00</span>
+  </div>
+  <div>
+    <span class="label">Expenses</span>
+    <span class="value" id="insExpense">0.00</span>
+    <span class="delta" id="insDelta"></span>
+  </div>
+  <div>
+    <span class="label">Saved</span>
+    <span class="value" id="insSaved">0.00</span>
+  </div>
+  <div>
+    <span class="label">Savings rate</span>
+    <span class="value" id="insRate">&ndash;</span>
+  </div>
+</div>
+
+<div class="insight-grid">
+  <div>
+    <h4 class="sub" id="insYearTitle">Each month</h4>
+    <div class="chart-box"><canvas id="insYearChart"></canvas></div>
+  </div>
+  <div>
+    <h4 class="sub" id="insTopTitle">Top spending</h4>
+    <div id="insTop"></div>
+  </div>
+</div>
+
   <h3 class="section">Monthly budgets</h3>
 
 <form id="budgetForm" class="row g-2" novalidate>
@@ -223,6 +267,7 @@
 <script src="js/ripple.js"></script>
 <script src="js/budgets.js"></script>
 <script src="js/recurring.js"></script>
+<script src="js/analytics.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

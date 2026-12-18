@@ -122,6 +122,7 @@ async function load() {
     transactions = await api("");
     Budgets.update(transactions);
     Recurring.update(transactions);
+    Analytics.update(transactions);
     updateCategorySuggestions();
     updateCategoryFilter();
     render();
