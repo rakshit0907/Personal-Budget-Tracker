@@ -368,3 +368,202 @@ td.empty { padding: 36px 0; text-align: center; color: var(--muted); }
 .rule-meta { font-size: 0.85rem; color: var(--muted); }
 .rule-side { display: flex; align-items: center; gap: 14px; }
 .rule-side .btn { padding: 2px 12px; font-size: 0.85rem; }
+
+/* the page stays hidden until we know someone is logged in */
+html.auth-pending body { visibility: hidden; }
+
+.account {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.account .btn { padding: 2px 14px; font-size: 0.85rem; }
+
+/* login page */
+.auth-wrap {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  width: 100%;
+  max-width: 1020px;
+  min-height: 590px;
+  overflow: hidden;
+  background: var(--cloud);
+  color: var(--emerald-deep);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* left: picture panel with a slanted right edge */
+.auth-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 10px 0 10px 10px;
+  padding: 26px 14% 26px 28px;
+  border-radius: 22px;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  color: var(--cloud);
+  background:
+    linear-gradient(to top, rgba(7, 45, 34, 0.92) 0, rgba(7, 45, 34, 0) 40%),
+    linear-gradient(to bottom, rgba(7, 45, 34, 0.7) 0, rgba(7, 45, 34, 0) 22%),
+    url("../img/login-art.svg") center / cover no-repeat,
+    var(--emerald);
+}
+
+.art-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.art-label { font-weight: 600; font-size: 1.05rem; }
+.art-top .btn { padding: 5px 18px; font-size: 0.85rem; }
+
+.tip { display: flex; align-items: center; gap: 14px; }
+.tip-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--tangerine);
+  color: var(--emerald-deep);
+}
+.tip-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.tip-text strong { font-weight: 600; }
+.tip-text span { font-size: 0.85rem; color: var(--muted); }
+.tip-nav { flex: none; display: flex; gap: 8px; }
+.tip-nav button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  color: var(--cloud);
+  border: 1px solid var(--glass-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.tip-nav button:hover, .tip-nav button:focus-visible { border-color: var(--cloud); }
+
+/* right: the form */
+.auth-form-side { display: flex; flex-direction: column; padding: 28px 56px 36px; }
+.brand {
+  margin-bottom: 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.auth-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+.auth-main h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.auth-lead { margin-bottom: 32px; text-align: center; color: rgba(10, 61, 46, 0.7); }
+
+.field {
+  margin-bottom: 12px;
+  padding: 8px 14px 7px;
+  background: #fff;
+  border: 1px solid rgba(10, 61, 46, 0.22);
+  border-radius: 10px;
+}
+.field:focus-within {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 0.2rem rgba(242, 140, 40, 0.28);
+}
+.field label {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(10, 61, 46, 0.65);
+}
+.field input {
+  width: 100%;
+  padding: 2px 0 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--emerald-deep);
+  font: inherit;
+}
+.field.has-action {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  align-items: end;
+}
+.field.has-action label { grid-column: 1 / -1; }
+.show-pw {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--emerald);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-card .btn-add:disabled {
+  background: var(--tangerine);
+  border-color: var(--tangerine);
+  color: var(--emerald-deep);
+  opacity: 0.55;
+  cursor: progress;
+}
+.auth-hint { margin: -2px 0 14px; font-size: 0.8rem; color: rgba(10, 61, 46, 0.65); }
+.auth-card .btn-add { margin-top: 10px; padding: 0.85rem 1.4rem; }
+.auth-card .form-error {
+  margin-top: 14px;
+  background: rgba(242, 140, 40, 0.14);
+  color: var(--emerald-deep);
+}
+
+.auth-switch {
+  margin: 26px 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: rgba(10, 61, 46, 0.7);
+}
+.link-btn {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--emerald);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--emerald-deep); }
+
+@media (max-width: 860px) {
+  .auth-card { grid-template-columns: 1fr; min-height: 0; max-width: 520px; }
+  .auth-art { display: none; }
+  .auth-form-side { padding: 28px 24px 32px; }
+}
+
+/* behind the login card: two emerald tones split on a diagonal, like the reference */
+.auth-page { background: linear-gradient(115deg, var(--emerald-deep) 0 47%, var(--emerald) 47% 100%); }
+.auth-page .scene { display: none; }
