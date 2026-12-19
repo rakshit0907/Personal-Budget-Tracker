@@ -75,6 +75,18 @@ const Analytics = (() => {
     yearSel.value = years.map(String).includes(keep) ? keep : String(thisYear);
   }
 
+  // spending compared with the month before
+  function spendingChange(year, month, expense) {
+    const [py, pm] = previous(year, month);
+    const before = totalsFor(py, pm).expense;
+    if (expense === 0 && before === 0) return { text: "", up: false };
+    if (before === 0) return { text: "No spending in " + SHORT[pm], up: false };
+
+    const pct = Math.round(((expense - before) / before) * 100);
+    if (pct === 0) return { text: "Same as " + SHORT[pm], up: false };
+    return { text: `${pct > 0 ? "\u2191" : "\u2193"} ${Math.abs(pct)}% vs ${SHORT[pm]}`, up: pct > 0 };
+  }
+
   // ---------- month summary ----------
   function renderCards(year, month) {
     const { income, expense } = totalsFor(year, month);
@@ -86,25 +98,10 @@ const Analytics = (() => {
     document.getElementById("insRate").textContent =
       income > 0 ? Math.round((saved / income) * 100) + "%" : "\u2013";
 
-    // spending compared with the month before
+    const change = spendingChange(year, month, expense);
     const delta = document.getElementById("insDelta");
-    const [py, pm] = previous(year, month);
-    const before = totalsFor(py, pm).expense;
-    delta.className = "delta";
-
-    if (expense === 0 && before === 0) {
-      delta.textContent = "";
-    } else if (before === 0) {
-      delta.textContent = "No spending in " + SHORT[pm];
-    } else {
-      const pct = Math.round(((expense - before) / before) * 100);
-      if (pct === 0) {
-        delta.textContent = "Same as " + SHORT[pm];
-      } else {
-        delta.textContent = `${pct > 0 ? "\u2191" : "\u2193"} ${Math.abs(pct)}% vs ${SHORT[pm]}`;
-        if (pct > 0) delta.classList.add("up");
-      }
-    }
+    delta.className = "delta" + (change.up ? " up" : "");
+    delta.textContent = change.text;
   }
 
   // ---------- top categories ----------
@@ -237,6 +234,113 @@ const Analytics = (() => {
     renderCards(year, month);
     renderTop(year, month);
     renderChart(year, month);
+  }
+
+  // ---------- printable report ----------
+  // built on demand, only visible when printing (see the print styles), so "Save as PDF" makes the file
+  const reportBtn = document.getElementById("insReport");
+  const reportBox = document.getElementById("report");
+
+  function table(headings, rightFrom) {
+    const t = el("table", "rep-table");
+    const tr = el("tr");
+    headings.forEach((h, i) => tr.appendChild(el("th", i >= rightFrom ? "num" : "", h)));
+    t.appendChild(el("thead")).appendChild(tr);
+    t.appendChild(el("tbody"));
+    return t;
+  }
+
+  function buildReport(year, month) {
+    const { income, expense, byCategory } = totalsFor(year, month);
+    const saved = round2(income - expense);
+    const who = document.getElementById("accountEmail");
+    const made = new Date().toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+    const list = txs
+      .filter((t) => yearOf(t) === year && monthOf(t) === month)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+
+    reportBox.innerHTML = "";
+    reportBox.appendChild(el("p", "rep-brand", "Budget Tracker"));
+    reportBox.appendChild(el("h1", "", `${LONG[month]} ${year}`));
+    reportBox.appendChild(
+      el("p", "rep-meta", [who && who.textContent, `Created ${made}`].filter(Boolean).join(" \u00B7 "))
+    );
+
+    const cards = el("div", "rep-cards");
+    [
+      ["Income", money(income)],
+      ["Expenses", money(expense)],
+      ["Saved", money(saved)],
+      ["Savings rate", income > 0 ? Math.round((saved / income) * 100) + "%" : "\u2013"],
+    ].forEach(([label, value]) => {
+      const card = el("div");
+      card.appendChild(el("span", "label", label));
+      card.appendChild(el("span", "value", value));
+      cards.appendChild(card);
+    });
+    reportBox.appendChild(cards);
+
+    const change = spendingChange(year, month, expense);
+    if (change.text) reportBox.appendChild(el("p", "rep-change", "Spending: " + change.text));
+
+    reportBox.appendChild(el("h2", "", "Spending by category"));
+    const rows = Object.entries(byCategory)
+      .map(([name, amount]) => [name, round2(amount)])
+      .sort((a, b) => b[1] - a[1]);
+    if (rows.length === 0) {
+      reportBox.appendChild(el("p", "rep-empty", "No expenses this month."));
+    } else {
+      const t = table(["Category", "Amount", "Share"], 1);
+      rows.forEach(([name, amount], i) => {
+        const tr = el("tr");
+        const nameCell = el("td");
+        nameCell.appendChild(el("span", "", name));
+        const bar = el("span", "rep-bar" + (i === 0 ? " first" : ""));
+        const fill = el("i");
+        fill.style.width = Math.max(2, (amount / rows[0][1]) * 100) + "%";
+        bar.appendChild(fill);
+        nameCell.appendChild(bar);
+        tr.appendChild(nameCell);
+        tr.appendChild(el("td", "num", money(amount)));
+        tr.appendChild(el("td", "num", Math.round((amount / expense) * 100) + "%"));
+        t.lastChild.appendChild(tr);
+      });
+      reportBox.appendChild(t);
+    }
+
+    reportBox.appendChild(el("h2", "", `Transactions (${list.length})`));
+    if (list.length === 0) {
+      reportBox.appendChild(el("p", "rep-empty", "No transactions this month."));
+    } else {
+      const t = table(["Date", "Category", "Note", "Amount"], 3);
+      list.forEach((x) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", "", x.date));
+        tr.appendChild(el("td", "", x.category));
+        tr.appendChild(el("td", "", x.note));
+        tr.appendChild(el("td", "num", (x.type === "Income" ? "+ " : "\u2212 ") + money(x.amount)));
+        t.lastChild.appendChild(tr);
+      });
+      reportBox.appendChild(t);
+    }
+
+    reportBox.appendChild(el("p", "rep-foot", "Created with Personal Budget Tracker."));
+  }
+
+  if (reportBtn && reportBox) {
+    const normalTitle = document.title;
+    reportBtn.addEventListener("click", () => {
+      const year = Number(yearSel.value);
+      const month = Number(monthSel.value);
+      buildReport(year, month);
+      document.title = `Report ${year}-${pad(month + 1)} - Personal Budget Tracker`; // becomes the PDF's file name
+      window.print();
+    });
+    window.addEventListener("afterprint", () => {
+      reportBox.innerHTML = "";
+      document.title = normalTitle;
+    });
   }
 
   yearSel.addEventListener("change", render);

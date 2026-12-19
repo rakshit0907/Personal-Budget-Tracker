@@ -635,3 +635,140 @@ h4.sub { margin: 0 0 14px; font-size: 0.95rem; font-weight: 500; }
   .insight-cards { grid-template-columns: 1fr 1fr; }
   .insight-grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* csv import and export buttons */
+.csv-actions { display: flex; gap: 12px; }
+.csv-actions .btn { flex: 1; }
+.csv-hint { margin: 10px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+/* the "Download report" button sits at the end of the insights bar */
+.insights-bar .pick-end { margin-left: auto; }
+
+/* import preview dialog */
+.import-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  background: var(--emerald-deep);
+  color: var(--cloud);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.import-dialog::backdrop {
+  background: rgba(5, 30, 22, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.import-body { padding: 28px; max-height: calc(100vh - 50px); overflow-y: auto; }
+.import-body h2 { margin: 0 0 14px; font-size: 1.3rem; font-weight: 600; }
+#importSummary p { margin: 0 0 4px; color: var(--muted); }
+#importSummary p.lead { color: var(--cloud); font-weight: 500; }
+#importSummary p.warn { color: var(--tangerine-soft); }
+
+.import-problem-list {
+  margin: 14px 0 0;
+  padding: 10px 14px 10px 32px;
+  background: rgba(242, 140, 40, 0.12);
+  border: 1px solid var(--tangerine);
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+.import-problem-list li + li { margin-top: 4px; }
+
+.import-table { margin: 16px 0 0; font-size: 0.85rem; }
+.import-table > :not(caption) > * > * { padding: 0.5rem 0.4rem; }
+.import-table .note-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.import-more { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+#importError { margin-top: 14px; }
+
+.import-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.import-actions .btn { padding: 0.6rem 1.4rem; }
+.import-actions .btn-add:disabled {
+  background: var(--tangerine);
+  border-color: var(--tangerine);
+  color: var(--emerald-deep);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* printable report: invisible on screen, the only thing that prints */
+#report { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+
+  /* the page uses a dark colour scheme, which would make the paper itself dark */
+  html, html[data-bs-theme="dark"] { color-scheme: light !important; }
+  html, body { background: #fff !important; color: var(--emerald-deep) !important; }
+  body > *:not(#report) { display: none !important; }
+
+  #report {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: var(--emerald-deep);
+  }
+  #report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .rep-brand {
+    margin: 0 0 4px;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  #report h1 { margin: 0; font-size: 26pt; font-weight: 700; letter-spacing: -0.01em; }
+  .rep-meta { margin: 4px 0 18px; font-size: 9.5pt; color: #5b6660; }
+
+  .rep-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rep-cards > div { padding: 10px 12px; border: 1px solid #cfd6d1; border-radius: 8px; }
+  .rep-cards .label { display: block; font-size: 8.5pt; color: #5b6660; }
+  .rep-cards .value { font-family: var(--font-num); font-size: 13pt; font-weight: 500; }
+  .rep-change { margin: 8px 0 0; font-size: 9.5pt; color: #5b6660; }
+
+  #report h2 {
+    margin: 24px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--tangerine);
+    font-size: 10.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+
+  .rep-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .rep-table thead { display: table-header-group; }
+  .rep-table tr { break-inside: avoid; }
+  .rep-table th {
+    padding: 4px 6px;
+    border-bottom: 1px solid #cfd6d1;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    color: #5b6660;
+  }
+  .rep-table td { padding: 5px 6px; border-bottom: 1px solid #e4e8e5; vertical-align: top; }
+  .rep-table .num { text-align: right; white-space: nowrap; font-family: var(--font-num); }
+  .rep-bar { display: block; height: 5px; margin-top: 4px; background: #e4e8e5; border-radius: 3px; }
+  .rep-bar i { display: block; height: 100%; background: var(--emerald); border-radius: 3px; }
+  .rep-bar.first i { background: var(--tangerine); }
+  .rep-empty { margin: 8px 0; color: #5b6660; }
+  .rep-foot { margin-top: 28px; font-size: 8.5pt; color: #7a837d; }
+}

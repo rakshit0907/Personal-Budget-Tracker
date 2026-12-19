@@ -67,6 +67,42 @@ router.post("/", (req, res) => {
   res.status(201).json(created);
 });
 
+// bulk insert for the CSV import: every row is checked first, then all rows are saved
+// together, so a bad file can never leave half of its rows behind
+const MAX_IMPORT = 1000;
+
+router.post("/import", (req, res) => {
+  const rows = req.body && req.body.rows;
+  if (!Array.isArray(rows) || rows.length === 0) {
+    return res.status(400).json({ error: "rows must be a list with at least one transaction" });
+  }
+  if (rows.length > MAX_IMPORT) {
+    return res.status(400).json({ error: `import at most ${MAX_IMPORT} transactions at a time` });
+  }
+
+  const clean = [];
+  const problems = [];
+  rows.forEach((row, i) => {
+    const { errors, data } = check(row && typeof row === "object" ? row : {});
+    if (errors.length) problems.push(`row ${i + 1}: ${errors.join(", ")}`);
+    else clean.push(data);
+  });
+  if (problems.length) return res.status(400).json({ errors: problems.slice(0, 10) });
+
+  const insert = db.prepare(
+    "INSERT INTO transactions (user_id, type, amount, category, date, note) VALUES (?, ?, ?, ?, ?, ?)"
+  );
+  db.exec("BEGIN");
+  try {
+    for (const d of clean) insert.run(req.user.id, d.type, d.amount, d.category, d.date, d.note);
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  res.status(201).json({ imported: clean.length });
+});
+
 // a row that belongs to someone else looks exactly like a row that doesn't exist (404)
 router.put("/:id", (req, res) => {
   const id = parseId(req, res);
