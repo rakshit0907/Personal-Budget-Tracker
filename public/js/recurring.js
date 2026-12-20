@@ -33,7 +33,7 @@ const Recurring = (() => {
   }
 
   function money(n) {
-    return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+   return Money.format(n);
   }
 
   function el(tag, className, text) {
@@ -134,7 +134,7 @@ const Recurring = (() => {
   list.addEventListener("click", async (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    if (!confirm("Remove this recurring rule? Transactions it already created stay.")) return;
+    if (!(await Toast.confirm("Remove this recurring rule? Transactions it already created stay.", "Remove"))) return;
     try {
       await api("/" + btn.dataset.id, { method: "DELETE" });
       await loadRules();

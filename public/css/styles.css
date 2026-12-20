@@ -772,3 +772,55 @@ h4.sub { margin: 0 0 14px; font-size: 0.95rem; font-weight: 500; }
   .rep-empty { margin: 8px 0; color: #5b6660; }
   .rep-foot { margin-top: 28px; font-size: 8.5pt; color: #7a837d; }
 }
+
+/* currency picker in the account bar */
+.account { flex-wrap: wrap; }
+.account .form-select {
+  width: auto;
+  padding: 0.2rem 2rem 0.2rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+/* toasts (named "snack" because Bootstrap already owns .toast) */
+.snacks {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.snack {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--emerald-deep);
+  color: var(--cloud);
+  border: 1px solid var(--glass-line);
+  border-left: 4px solid var(--tangerine);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: snack-in 0.2s ease-out;
+}
+.snack.error { border-left-color: var(--cloud); }
+@keyframes snack-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snack { animation: none; }
+}
+
+/* "are you sure?" box (reuses the import dialog look) */
+.confirm-dialog { width: min(420px, calc(100vw - 32px)); }
+.confirm-text { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.confirm-dialog .btn-add::after { content: none; }

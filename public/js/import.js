@@ -29,9 +29,7 @@ const Importer = (() => {
 
   const pad = (n) => String(n).padStart(2, "0");
 
-  function money(n) {
-    return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
+  const money = (n) => Money.format(n);
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -341,6 +339,9 @@ const Importer = (() => {
       if (!res.ok) throw new Error(data.errors ? data.errors.join(", ") : data.error || "Import failed");
 
       dialog.close();
+      if (typeof Toast !== "undefined") {
+        Toast.show(`Imported ${data.imported} ${data.imported === 1 ? "transaction" : "transactions"}`);
+      }
       document.dispatchEvent(new Event("transactions-changed")); // app.js reloads the table
     } catch (err) {
       errorBox.textContent = err instanceof TypeError ? "Could not reach the server" : err.message;

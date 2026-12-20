@@ -32,7 +32,7 @@ const Budgets = (() => {
   }
 
   function money(n) {
-    return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Money.format(n);
   }
 
   function el(tag, className, text) {
@@ -192,7 +192,7 @@ const Budgets = (() => {
     }
 
     if (btn.dataset.action === "remove") {
-      if (!confirm(`Remove the budget for ${budget.category}?`)) return;
+      if (!(await Toast.confirm(`Remove the budget for ${budget.category}?`))) return;
       try {
         await api("/" + budget.id, { method: "DELETE" });
         await loadBudgets();

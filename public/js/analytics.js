@@ -13,9 +13,7 @@ const Analytics = (() => {
   const pad = (n) => String(n).padStart(2, "0");
   const round2 = (n) => Math.round(n * 100) / 100;
 
-  function money(n) {
-    return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
+  const money = (n) => Money.format(n);
 
   function el(tag, className, text) {
     const node = document.createElement(tag);

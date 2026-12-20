@@ -49,7 +49,7 @@ async function api(path, options = {}) {
 }
 
 function money(n) {
-  return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return Money.format(n);
 }
 
 function today() {
@@ -182,7 +182,7 @@ function startEdit(id) {
 }
 
 async function removeTransaction(id) {
-  if (!confirm("Delete this transaction?")) return;
+  if (!(await Toast.confirm("Delete this transaction?"))) return;
   try {
     await api("/" + id, { method: "DELETE" });
     if (editingId === id) resetForm();
