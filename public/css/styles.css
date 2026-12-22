@@ -824,3 +824,26 @@ h4.sub { margin: 0 0 14px; font-size: 0.95rem; font-weight: 500; }
 .confirm-dialog { width: min(420px, calc(100vw - 32px)); }
 .confirm-text { margin: 0; font-size: 1.05rem; line-height: 1.4; }
 .confirm-dialog .btn-add::after { content: none; }
+
+/* currency conversion: the note under the account bar and the settings dialog */
+.fx-note { margin: -16px 0 28px; font-size: 0.8rem; color: var(--muted); }
+.fx-note a { color: var(--tangerine-soft); text-underline-offset: 3px; }
+.currency-dialog { width: min(480px, calc(100vw - 32px)); }
+.currency-field { margin-bottom: 18px; }
+.currency-field label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: var(--muted); }
+.currency-hint { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+.currency-preview {
+  min-height: 2.6em;
+  margin: 0 0 6px;
+  padding: 10px 14px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.currency-dialog .form-error { margin-top: 12px; }
+.currency-dialog .btn-add::after { content: none; }
+
+@media print {
+  .rep-note { margin: 0 0 12px; font-size: 9pt; color: #5b6660; }
+}

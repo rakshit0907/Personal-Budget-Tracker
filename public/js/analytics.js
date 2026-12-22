@@ -199,11 +199,7 @@ const Analytics = (() => {
           },
           plugins: {
             legend: { position: "top", labels: { boxWidth: 12 } },
-            tooltip: {
-              callbacks: {
-                label: (c) => `${c.dataset.label}: ${money(c.parsed.y)}`,
-              },
-            },
+            tooltip: { callbacks: { label: Money.tooltipLabel } },
           },
           scales: {
             x: { grid: { display: false }, ticks: { color: "#F2F4F1" } },
@@ -217,9 +213,10 @@ const Analytics = (() => {
       });
     }
 
-    chart.data.datasets[0].data = income.map(round2);
-    chart.data.datasets[1].data = expense.map(round2);
-    chart.data.datasets[2].data = net;
+    // stored amounts are converted for display; the chart then holds the numbers that are on screen
+    chart.data.datasets[0].data = income.map((v) => round2(Money.convert(v)));
+    chart.data.datasets[1].data = expense.map((v) => round2(Money.convert(v)));
+    chart.data.datasets[2].data = net.map((v) => round2(Money.convert(v)));
     // the chosen month is solid, the others are softer
     chart.data.datasets[0].backgroundColor = colours(month, "#F28C28", "rgba(242, 140, 40, 0.45)");
     chart.data.datasets[1].backgroundColor = colours(month, "#F2F4F1", "rgba(242, 244, 241, 0.4)");
@@ -264,6 +261,9 @@ const Analytics = (() => {
     reportBox.appendChild(
       el("p", "rep-meta", [who && who.textContent, `Created ${made}`].filter(Boolean).join(" \u00B7 "))
     );
+
+    const conversion = Money.note();
+    if (conversion) reportBox.appendChild(el("p", "rep-note", conversion));
 
     const cards = el("div", "rep-cards");
     [

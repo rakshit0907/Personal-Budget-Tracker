@@ -24,6 +24,26 @@ db.exec(`
   )
 `);
 
+// accounts made before currencies existed get the columns added here
+const userColumns = db.prepare("PRAGMA table_info(users)").all().map((c) => c.name);
+if (!userColumns.includes("base_currency")) {
+  db.exec("ALTER TABLE users ADD COLUMN base_currency TEXT NOT NULL DEFAULT ''");
+}
+if (!userColumns.includes("display_currency")) {
+  db.exec("ALTER TABLE users ADD COLUMN display_currency TEXT NOT NULL DEFAULT ''");
+}
+
+// one row: the latest exchange rates (USD based), kept so we ask the provider about once a day
+db.exec(`
+  CREATE TABLE IF NOT EXISTS fx (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    rates TEXT NOT NULL,
+    as_of TEXT NOT NULL,
+    fetched_at INTEGER NOT NULL,
+    next_update INTEGER NOT NULL
+  )
+`);
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS sessions (
     token_hash TEXT PRIMARY KEY,

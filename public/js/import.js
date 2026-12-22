@@ -29,7 +29,7 @@ const Importer = (() => {
 
   const pad = (n) => String(n).padStart(2, "0");
 
-  const money = (n) => Money.format(n);
+  const money = (n) => Money.formatEntry(n); // amounts in the file are read as your own currency, never converted
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -253,6 +253,8 @@ const Importer = (() => {
     lines.push({ text: `${result.fresh.length} ready to import.` });
     if (result.duplicates) lines.push({ text: `${result.duplicates} already in your data, skipped.` });
     if (result.problems.length) lines.push({ text: `${result.problems.length} with problems, skipped.`, className: "warn" });
+    const st = Money.state();
+    if (st.converting || st.fallback) lines.push({ text: `Amounts in the file are read as ${st.entry}.` });
     if (result.fresh.length > MAX_ROWS) {
       lines.push({ text: `That is more than ${MAX_ROWS}. Split the file and import it in parts.`, className: "warn" });
     }

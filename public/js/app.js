@@ -358,7 +358,7 @@ function makeCharts() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: "top", labels: { boxWidth: 12 } } },
+      plugins: { legend: { position: "top", labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: Money.tooltipLabel } } },
       scales: { y: { beginAtZero: true } },
     },
   });
@@ -372,7 +372,7 @@ function makeCharts() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } } },
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: Money.tooltipLabel } } },
     },
   });
 }
@@ -386,8 +386,8 @@ function renderCharts(list) {
   });
 
   const dates = Object.keys(byDate).sort();
-  const incomeData = dates.map((d) => byDate[d].Income);
-  const expenseData = dates.map((d) => byDate[d].Expense);
+  const incomeData = dates.map((d) => Money.convert(byDate[d].Income));
+const expenseData = dates.map((d) => Money.convert(byDate[d].Expense));
   let running = 0;
   const balanceData = dates.map((d, i) => (running += incomeData[i] - expenseData[i]));
 
@@ -409,7 +409,7 @@ function renderCharts(list) {
   const shades = ["#F28C28", "#F2F4F1", "#7FB8A4", "#F7B56B", "#B9D6CB", "#3E8C73", "#FAD7A8", "#0A3D2E"];
 
   categoryChart.data.labels = names;
-  categoryChart.data.datasets[0].data = names.map((n) => byCategory[n]);
+  categoryChart.data.datasets[0].data = names.map((n) => Money.convert(byCategory[n]));
   categoryChart.data.datasets[0].backgroundColor = names.map((n, i) => shades[i % shades.length]);
   categoryChart.update();
 }
